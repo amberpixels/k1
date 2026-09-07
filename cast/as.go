@@ -447,7 +447,7 @@ func AsTime(a any) time.Time {
 		// is time.Time is convertible, but its dynamic type is not time.Time, so a
 		// direct assertion would fail and silently yield the zero time.
 		// The assertion below always succeeds because we converted to time.Time.
-		t, _ := v.Convert(reflect.TypeFor[time.Time]()).Interface().(time.Time)
+		t, _ := reflect.TypeAssert[time.Time](v.Convert(reflect.TypeFor[time.Time]()))
 		return t
 	}
 

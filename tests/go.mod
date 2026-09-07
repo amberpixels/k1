@@ -1,8 +1,9 @@
 // k1's test suite, deliberately its own module. This is permanent, not a workaround:
 // it is what lets k1's own go.mod stay at zero requirements, so importing k1 adds
-// nothing to anyone's module graph. It also decouples the two Go floors - `be`
-// currently needs 1.26 while k1 promises 1.25 (see `just floor`). Even once those
-// floors converge, the split stays; only the `floor` recipe would become redundant.
+// nothing to anyone's module graph. It also decouples the two Go floors, which both
+// read 1.26 today - `be` needs it, and k1 now promises it. That convergence is a
+// coincidence, not a constraint: the split is what keeps raising one floor from
+// silently raising the other.
 module github.com/amberpixels/k1/tests
 
 go 1.26.0
@@ -22,4 +23,7 @@ require (
 	golang.org/x/text v0.38.0 // indirect
 )
 
+// The k1 version in the require block above is a placeholder. This replace resolves
+// the module from disk, so it is never fetched and no such tag has to exist - which is
+// why go.sum carries no k1 entry. Bump it after tagging if you like, never before.
 replace github.com/amberpixels/k1 => ../

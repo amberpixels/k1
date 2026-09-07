@@ -124,9 +124,8 @@ func (cis *isStringConfig) IsStrict() bool {
 func (cis *isStringConfig) AllowsAll() bool {
 	el := reflect.ValueOf(cis).Elem()
 	result := true
-	// Not el.Fields(): that iterator needs go1.26.
-	for i := range el.NumField() {
-		if result = result && el.Field(i).Bool(); !result {
+	for _, f := range el.Fields() {
+		if result = result && f.Bool(); !result {
 			break
 		}
 	}
@@ -178,9 +177,8 @@ func AllowAll() optIsString {
 	return func(cfg *isStringConfig) {
 		v := reflect.ValueOf(cfg).Elem()
 
-		// Not v.Fields(): that iterator needs go1.26.
-		for i := range v.NumField() {
-			v.Field(i).SetBool(true)
+		for _, f := range v.Fields() {
+			f.SetBool(true)
 		}
 	}
 }

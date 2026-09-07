@@ -9,8 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  # Lint and test both modules. tests/go.mod carries the higher of the two floors,
-  # so it is the one that picks the toolchain.
+  # Lint and test both modules. The toolchain comes from tests/go.mod: it is the module
+  # with dependencies to satisfy, and because it replaces the root module from disk its
+  # floor can never be lower than the root's.
   check:
     runs-on: ubuntu-latest
     steps:
