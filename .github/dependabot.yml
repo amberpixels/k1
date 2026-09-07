@@ -1,11 +1,16 @@
 version: 2
 
 updates:
-  # Covers the standardgo toolchain bump and the test-only dependency on
-  # expectto/be: when be tags a release, the PR here is what proves k1 is
-  # tested by the latest be.
+  # Points at /tests, not /. The root go.mod is permanently at zero requirements,
+  # so there has never been anything there for dependabot to update, and the whole
+  # test dependency tree lives in tests/go.mod. Dependabot does not recurse, so the
+  # old `/` entry silently covered nothing: expectto/be rc.9 and rc.10 both had to
+  # be taken by hand. When be tags a release, the PR here is what proves k1 is
+  # tested against the latest be.
+  # standardgo is not covered and cannot be: it is a `go run` in the justfile, in
+  # no go.mod at all. It is tracked at @latest for that reason.
   - package-ecosystem: gomod
-    directory: /
+    directory: /tests
     schedule:
       interval: weekly
     commit-message:
