@@ -8,7 +8,10 @@
 # repo holds no lint config of its own. It is run via `go run`, not a go.mod tool
 # directive, to keep it out of this library's dependency graph.
 # The fmt/lint/fix/test fences are removed for the same reason - they must not resync.
-standardgo := "github.com/amberpixels/standardgo/cmd/standardgo@v0.1.1"
+# @latest rather than a pin: standardgo is in no go.mod, so dependabot cannot see it and
+# nothing here would ever bump it. The trade is reproducibility - a standardgo release
+# can turn CI red on an unrelated PR, as the 1.26 modernize findings would have.
+standardgo := "github.com/amberpixels/standardgo/cmd/standardgo@latest"
 
 tests := "tests"
 
