@@ -121,7 +121,7 @@ None marshals as `null` in JSON and as the `"None"` sentinel in TOML; text unmar
 - **`set`** - `set.Lookup[T]` is `map[T]struct{}` with `Has`/`Add`/`Delete`/`Clear`; build one with `set.NewLookup("a", "b")`.
 - **`quick`** - `quick.Append(a, b...)` appends only elements not already present; trades extra memory (and GC pressure) for speed on large slices.
 - **`errs`** - `errs.UnwrapDeep(err)` walks a wrapped error chain to the root cause.
-- **`reflectish`** - `IndirectDeep` for deep pointer dereferencing, `LengthOf` for the length of anything length-y, panic-safe `Interface`.
+- **`reflectish`** - `IndirectDeep` for deep pointer dereferencing, `LengthOf` for the length of anything length-y, panic-safe `Interface`. For tests: `JSONFields(t)` lists a struct's fields by the names `json.Marshal` writes, and `Filled[T]()` (or `Fill(v)`) sets every exported field to a non-zero sample, so a conversion that drops a field shows up.
 - **`k1`** (root) - `k1.JoinStringers(vals, ", ")` joins any slice of `fmt.Stringer`s.
 
 ## Feedback
